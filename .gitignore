@@ -1,0 +1,10 @@
+# Zugangsdaten und lokale Umgebung
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Laufzeitdaten (Namens-DB, Nachbarn, CSV-Logs)
+data/*
+!data/.gitkeep

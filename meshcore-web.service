@@ -1,0 +1,24 @@
+# Beispiel-Unit: nach /etc/systemd/system/meshcore-web.service kopieren und
+# Pfade/Benutzer anpassen. Annahme: Repo liegt in /opt/meshcore-testbot,
+# virtuelle Umgebung in /opt/meshcore-testbot/.venv, Dienstnutzer "meshcore".
+[Unit]
+Description=MeshCore Web-UI und Test-Bot
+After=network.target
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/opt/meshcore-testbot/.env
+WorkingDirectory=/opt/meshcore-testbot
+User=meshcore
+Group=meshcore
+SupplementaryGroups=dialout
+# Nur noetig, wenn das Geraet nach einem USB-Reconnect ohne Leserechte
+# auftaucht (z. B. in einem LXC-Container). Das "+" fuehrt die Zeile als root aus.
+#ExecStartPre=+/bin/chmod 660 /dev/ttyUSB0
+ExecStart=/opt/meshcore-testbot/.venv/bin/python /opt/meshcore-testbot/meshcore_web.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
